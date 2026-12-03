@@ -19,12 +19,12 @@ for x in range(10, 10001, 50):
     radii.append(x)
     prime_counts.append(simple_li(x))
 
-plt.plot(radii, prime_counts, color="blue", linewidth=2)
+plt.plot(radii, prime_counts, color="blue", linewidth=1)
 plt.title("Approximate Gaussian Primes inside Radius r")
 plt.xlabel("Radius (r)")
 plt.ylabel("Number of Gaussian Primes")
-plt.grid(True)
-plt.show()
+
+
 
 
 def real_prime(x):
@@ -50,13 +50,14 @@ def real_prime(x):
             real_prime_count.append(num_of_prime)
         previous = i
         position += 1
-        print(position)
+        #print(position)
     return [x_value, real_prime_count]
 
-print(real_prime(1000))
-plt.plot(, prime_counts, color="blue", linewidth=2)
-plt.title("Approximate Gaussian Primes inside Radius r")
-plt.xlabel("Radius (r)")
-plt.ylabel("Number of Gaussian Primes")
+first_10k = real_prime(10000)
+#print(real_prime(1000))
+plt.plot(first_10k[0], first_10k[1], color="red", linewidth=1)
+plt.title("Real Prime number count in space x")
+plt.xlabel("X value")
+plt.ylabel("Number of standard Primes")
 plt.grid(True)
 plt.show()
