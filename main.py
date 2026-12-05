@@ -57,10 +57,10 @@ def model_poly_data(X, Y) -> tuple:
 
     return X_smooth, y_smooth
 
-def plot_data(X, y, X_predict, y_predict):
+def plot_data(X, y, X_predict, y_predict, _label):
     """Generate the required visualizations."""
     plt.scatter(X, y, color='blue', label='Actual Data')
-    plt.plot(X_predict, y_predict, color='red', label='Polynomial Regression (Degree 2)')
+    plt.plot(X_predict, y_predict, color='red', label=_label)
     plt.xlabel('X')
     plt.ylabel('y')
     plt.legend()
@@ -79,8 +79,8 @@ def main():
     nums_linear = model_linear_data(ranks, nums)
     ranks_poly, nums_poly = model_poly_data(ranks, nums)
 
-    plot_data(ranks, nums, ranks, nums_linear)
-    plot_data(ranks, nums, ranks_poly, nums_poly) 
+    plot_data(ranks, nums, ranks, nums_linear, "Linear Regression")
+    plot_data(ranks, nums, ranks_poly, nums_poly, "Polynomial Regression (Degree 2)")
 
 main()
 
