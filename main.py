@@ -30,37 +30,57 @@ def process_data(data: list) -> tuple:
         nums.append(int(line[1]))
         intervals.append(int(line[2]))
 
-    ranks = np.array(ranks)
-    nums = np.array(nums).reshape(-1,1)
-    intervals = np.array(intervals).reshape(-1,1)
+    ranks_np = np.array(ranks).reshape(-1,1)
+    nums_np = np.array(nums)
+    intervals_np = np.array(intervals).reshape(-1,1)
 
-    return ranks, nums, intervals
+    return ranks_np, nums_np, intervals_np
 
+def model_linear_data(X, Y):
+    """Apply linear regression."""
+    model = LinearRegression()
+    model.fit(X, Y)
 
-def model_data(data):
-    """Apply linear and polynomial regression."""
-    pass
+    return model.predict(X)
 
+def model_poly_data(X, Y) -> tuple:
+    """Apply polynomial regression."""
 
-def plot_data(data):
+    poly = PolynomialFeatures(degree=2, include_bias=False)
+    X_poly = poly.fit_transform(X)
+    model = LinearRegression()
+    model.fit(X_poly, Y)
+
+    X_smooth = np.linspace(X.min(), X.max(), 100).reshape(-1, 1)
+    X_smooth_poly = poly.transform(X_smooth)
+    y_smooth = model.predict(X_smooth_poly)
+
+    return X_smooth, y_smooth
+
+def plot_data(X, y, X_predict, y_predict):
     """Generate the required visualizations."""
-    pass
-
+    plt.scatter(X, y, color='blue', label='Actual Data')
+    plt.plot(X_predict, y_predict, color='red', label='Polynomial Regression (Degree 2)')
+    plt.xlabel('X')
+    plt.ylabel('y')
+    plt.legend()
+    plt.show()
 
 def save_results(data):
     """Save the results to a CSV file."""
     pass
 
-
 def main():
-    data = load_data("Data/output.csv", 10)
+    data = load_data("Data/output.csv", 50)
     ranks, nums, intervals = process_data(data)
     # print(ranks)
     # print(nums)
     # print(intervals)
-    # modeled = model_data(processed)
-    # plot_data(modeled)
-    # save_results(modeled)
+    nums_linear = model_linear_data(ranks, nums)
+    ranks_poly, nums_poly = model_poly_data(ranks, nums)
+
+    plot_data(ranks, nums, ranks, nums_linear)
+    plot_data(ranks, nums, ranks_poly, nums_poly) 
 
 main()
 
