@@ -75,9 +75,22 @@ def plot_data(X, y, X_predict, y_predict, data_label):
     plt.title("Penguin Body Mass vs Flipper Length")
     plt.legend()
     plt.show()
-def density_graph(data):
+
+def split_body_mass_data(species, body_mass) -> tuple:
+    a = []
+    c = []
+    g = []
+    for i in range(len(species)):
+        if   species[i] == "Adelie"   : a.append(body_mass[i])
+        elif species[i] == "Chinstrap": c.append(body_mass[i])
+        elif species[i] == "Gentoo"   : g.append(body_mass[i])
+    return a,c,g
+
+def plot_density_graph(data1, data2, data3):
     """Plot the Density graph."""
-    sns.kdeplot(data)
+    sns.kdeplot(data1)
+    sns.kdeplot(data2)
+    sns.kdeplot(data3)
 
     # Add title and labels
     plt.title("Penguin Body Mass Distribution")
@@ -87,7 +100,7 @@ def density_graph(data):
     plt.ylabel("Density")
 
     # Makes a legend of the Adelie and chinstrap plot
-    plt.legend(["penguins"])
+    plt.legend(["Adelie", "Chinstrap", "Gentoo"])
 
     # Shows the graph
     plt.show()
@@ -108,6 +121,9 @@ def main():
 
     plot_data(flipper_length, body_mass, flipper_length, body_mass_linear, "Linear Regression")
     plot_data(flipper_length, body_mass, flipper_length_poly, body_mass_poly, "Polynomial Regression (Degree 2)")
-    density_graph(body_mass)
-main()
 
+    body_mass_a, body_mass_c, body_mass_g = split_body_mass_data(species, body_mass)
+
+    plot_density_graph(body_mass_a, body_mass_c, body_mass_g)
+
+main()
