@@ -94,6 +94,7 @@ def density_graph(data):
 
 def save_results(data):
     """Save the results to a CSV file."""
+    plt.savefig("Penguins Body Mass Density")
     pass
 
 def main():
