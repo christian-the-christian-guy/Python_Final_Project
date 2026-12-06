@@ -71,6 +71,7 @@ def plot_data(X, y, X_predict, y_predict, data_label):
     plt.plot(X_predict, y_predict, color='red', label=data_label)
     plt.xlabel('Flipper Length (mm)')
     plt.ylabel('Body Mass (g)')
+    plt.title("Penguin Body Mass vs Flipper Length")
     plt.legend()
     plt.show()
 
