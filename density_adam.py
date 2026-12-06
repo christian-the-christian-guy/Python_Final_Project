@@ -3,7 +3,7 @@ import seaborn as sns
 import matplotlib.pyplot as plt
 
 # Open csv file penguins.csv from Data_for_penguins
-with open("Data_for_penguins/penguins.csv", "r") as file:
+with open("Data/penguins.csv", "r") as file:
 
     # Read the csv
     reader = csv.reader(file)
@@ -12,8 +12,7 @@ with open("Data_for_penguins/penguins.csv", "r") as file:
     next(reader)
 
     # Creates two list
-    adelie = []
-    chinstrap = []
+    penguins = []
 
     # Read each row
     for row in reader:
@@ -27,7 +26,7 @@ with open("Data_for_penguins/penguins.csv", "r") as file:
 
             # If the column of row 5 has is not empty then it appends the info
             if row[5] != "":
-                adelie.append(float(row[5]))
+                penguins.append(float(row[5]))
 
         # If the rows info is for the Chinstrap then it appends the body mass to the list chinstrap
         elif row[0] == "Chinstrap":

@@ -3,6 +3,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from sklearn.linear_model import LinearRegression
 from sklearn.preprocessing import PolynomialFeatures
+import seaborn as sns
 
 def load_data(filename: str) -> list:
     """Load the input data."""
@@ -74,6 +75,22 @@ def plot_data(X, y, X_predict, y_predict, data_label):
     plt.title("Penguin Body Mass vs Flipper Length")
     plt.legend()
     plt.show()
+def density_graph(data):
+    """Plot the Density graph."""
+    sns.kdeplot(data)
+
+    # Add title and labels
+    plt.title("Penguin Body Mass Distribution")
+
+    # Makes the x label as body mass and the y label as Density
+    plt.xlabel("Body Mass (g)")
+    plt.ylabel("Density")
+
+    # Makes a legend of the Adelie and chinstrap plot
+    plt.legend(["penguins"])
+
+    # Shows the graph
+    plt.show()
 
 def save_results(data):
     """Save the results to a CSV file."""
@@ -91,7 +108,6 @@ def main():
 
     plot_data(flipper_length, body_mass, flipper_length, body_mass_linear, "Linear Regression")
     plot_data(flipper_length, body_mass, flipper_length_poly, body_mass_poly, "Polynomial Regression (Degree 2)")
-
+    density_graph(body_mass)
 main()
-
 
