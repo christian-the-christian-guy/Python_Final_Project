@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 from sklearn.linear_model import LinearRegression
 from sklearn.preprocessing import PolynomialFeatures
 
-def load_data(filename: str, n: int) -> list:
+def load_data(filename: str) -> list:
     """Load the input data."""
     data = []
 
@@ -13,33 +13,38 @@ def load_data(filename: str, n: int) -> list:
         next(reader)
         for line in reader:
             data.append(line)
-            
-            if len(data) >= n:
-                break
     
     return data
 
 def process_data(data: list) -> tuple:
     """Clean and process the data."""
-    ranks = []
-    nums = []
-    intervals = []
+    species = []
+    island = []
+    bill_length = []
+    bill_depth = []
+    flipper_length = []
+    body_mass = []
+    sex = []
 
     for line in data:
-        ranks.append(int(line[0]))
-        nums.append(int(line[1]))
-        intervals.append(int(line[2]))
+        if "" not in line:
+            species.append(line[0])
+            island.append(line[1])
+            bill_length.append(float(line[2]))
+            bill_depth.append(float(line[3]))
+            flipper_length.append(float(line[4]))
+            body_mass.append(float(line[5]))
+            sex.append(line[6])
 
-    ranks_np = np.array(ranks).reshape(-1,1)
-    nums_np = np.array(nums)
-    intervals_np = np.array(intervals).reshape(-1,1)
-
-    return ranks_np, nums_np, intervals_np
+    return species, island, bill_length, bill_depth, flipper_length, body_mass, sex
 
 def model_linear_data(X, Y):
     """Apply linear regression."""
     model = LinearRegression()
     model.fit(X, Y)
+
+    r2 = model.score(X, Y)
+    print("Linear Regression R-squared:", r2)
 
     return model.predict(X)
 
@@ -55,14 +60,17 @@ def model_poly_data(X, Y) -> tuple:
     X_smooth_poly = poly.transform(X_smooth)
     y_smooth = model.predict(X_smooth_poly)
 
+    r2 = model.score(X_poly, Y)
+    print("Polynomial Regression R-squared:", r2)
+
     return X_smooth, y_smooth
 
 def plot_data(X, y, X_predict, y_predict, data_label):
     """Generate the required visualizations."""
     plt.scatter(X, y, color='blue', label='Actual Data')
     plt.plot(X_predict, y_predict, color='red', label=data_label)
-    plt.xlabel('X')
-    plt.ylabel('y')
+    plt.xlabel('Flipper Length (mm)')
+    plt.ylabel('Body Mass (g)')
     plt.legend()
     plt.show()
 
@@ -71,16 +79,17 @@ def save_results(data):
     pass
 
 def main():
-    data = load_data("Data/prime_numbers.csv", 50)
-    ranks, nums, intervals = process_data(data)
-    # print(ranks)
-    # print(nums)
-    # print(intervals)
-    nums_linear = model_linear_data(ranks, nums)
-    ranks_poly, nums_poly = model_poly_data(ranks, nums)
+    data = load_data("Data/penguins.csv")
+    species, island, bill_length, bill_depth, flipper_length, body_mass, sex = process_data(data)
 
-    plot_data(ranks, nums, ranks, nums_linear, "Linear Regression")
-    plot_data(ranks, nums, ranks_poly, nums_poly, "Polynomial Regression (Degree 2)")
+    flipper_length = np.array(flipper_length).reshape(-1,1)
+    body_mass = np.array(body_mass)
+
+    body_mass_linear = model_linear_data(flipper_length, body_mass)
+    flipper_length_poly, body_mass_poly = model_poly_data(flipper_length, body_mass)
+
+    plot_data(flipper_length, body_mass, flipper_length, body_mass_linear, "Linear Regression")
+    plot_data(flipper_length, body_mass, flipper_length_poly, body_mass_poly, "Polynomial Regression (Degree 2)")
 
 main()
 
