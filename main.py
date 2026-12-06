@@ -57,10 +57,10 @@ def model_poly_data(X, Y) -> tuple:
 
     return X_smooth, y_smooth
 
-def plot_data(X, y, X_predict, y_predict, _label):
+def plot_data(X, y, X_predict, y_predict, data_label):
     """Generate the required visualizations."""
     plt.scatter(X, y, color='blue', label='Actual Data')
-    plt.plot(X_predict, y_predict, color='red', label=_label)
+    plt.plot(X_predict, y_predict, color='red', label=data_label)
     plt.xlabel('X')
     plt.ylabel('y')
     plt.legend()
@@ -71,7 +71,7 @@ def save_results(data):
     pass
 
 def main():
-    data = load_data("Data/output.csv", 50)
+    data = load_data("Data/prime_numbers.csv", 50)
     ranks, nums, intervals = process_data(data)
     # print(ranks)
     # print(nums)
