@@ -74,6 +74,7 @@ def plot_data(X, y, X_predict, y_predict, data_label):
     plt.ylabel('Body Mass (g)')
     plt.title("Penguin Body Mass vs Flipper Length")
     plt.legend()
+    plt.savefig("Penguin Body Mass vs Flipper Length "+data_label+" Graph")
     plt.show()
 
 def split_body_mass_data(species, body_mass) -> tuple:
@@ -92,17 +93,11 @@ def plot_density_graph(data1, data2, data3):
     sns.kdeplot(data2)
     sns.kdeplot(data3)
 
-    # Add title and labels
     plt.title("Penguin Body Mass Distribution")
-
-    # Makes the x label as body mass and the y label as Density
     plt.xlabel("Body Mass (g)")
     plt.ylabel("Density")
-
-    # Makes a legend of the Adelie and chinstrap plot
     plt.legend(["Adelie", "Chinstrap", "Gentoo"])
-
-    # Shows the graph
+    plt.savefig("Body Mass Density Graph")
     plt.show()
 
 def save_results(data):
