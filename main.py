@@ -20,24 +20,16 @@ def load_data(filename: str) -> list:
 def process_data(data: list) -> tuple:
     """Clean and process the data."""
     species = []
-    island = []
-    bill_length = []
-    bill_depth = []
     flipper_length = []
     body_mass = []
-    sex = []
 
     for line in data:
-        if "" not in line:
+        if line[0] != "" and line[4] != "" and line[5] != "":
             species.append(line[0])
-            island.append(line[1])
-            bill_length.append(float(line[2]))
-            bill_depth.append(float(line[3]))
             flipper_length.append(float(line[4]))
             body_mass.append(float(line[5]))
-            sex.append(line[6])
 
-    return species, island, bill_length, bill_depth, flipper_length, body_mass, sex
+    return species, flipper_length, body_mass
 
 def model_linear_data(X, Y):
     """Apply linear regression."""
@@ -131,7 +123,7 @@ def save_results(filename : str, flipper_length, body_mass, linear_body_mass, po
 
 def main():
     data = load_data("Data/penguins.csv")
-    species, island, bill_length, bill_depth, flipper_length, body_mass, sex = process_data(data)
+    species, flipper_length, body_mass = process_data(data)
 
     flipper_length = np.array(flipper_length).reshape(-1,1)
     body_mass = np.array(body_mass)
