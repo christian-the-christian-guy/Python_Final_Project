@@ -81,30 +81,32 @@ def plot_data(X, y, X_predict, y_predict, data_label):
     plt.savefig(f"Penguin Body Mass vs Flipper Length {data_label} Graph.png")
     plt.show()
 
-def split_body_mass_data(species, body_mass) -> tuple:
-    """Group body mass data by penguin species."""
+def split_data_by_species(species, data) -> tuple:
+    """Group data by penguin species."""
     a = []
     c = []
     g = []
+
+    data = data.ravel()
     
     for i in range(len(species)):
-        if   species[i] == "Adelie"   : a.append(body_mass[i])
-        elif species[i] == "Chinstrap": c.append(body_mass[i])
-        elif species[i] == "Gentoo"   : g.append(body_mass[i])
+        if   species[i] == "Adelie"   : a.append(data[i])
+        elif species[i] == "Chinstrap": c.append(data[i])
+        elif species[i] == "Gentoo"   : g.append(data[i])
 
     return a,c,g
 
-def plot_density_graph(species_1, species_2, species_3):
+def plot_density_graph(species_1, species_2, species_3, label):
     """Plot a density graph."""
     sns.kdeplot(species_1)
     sns.kdeplot(species_2)
     sns.kdeplot(species_3)
 
-    plt.title("Penguin Body Mass Distribution")
-    plt.xlabel("Body Mass (g)")
+    plt.title(f"Penguin {label} Distribution")
+    plt.xlabel(label)
     plt.ylabel("Density")
     plt.legend(["Adelie", "Chinstrap", "Gentoo"])
-    plt.savefig("Body Mass Density Graph.png")
+    plt.savefig(f"{label} Density Graph.png")
     plt.show()
 
 def save_results(filename : str, flipper_length, body_mass, linear_body_mass, poly_body_mass):
@@ -141,9 +143,11 @@ def main():
     plot_data(flipper_length, body_mass, flipper_length, body_mass_linear, "Linear Regression")
     plot_data(flipper_length, body_mass, flipper_length_poly, body_mass_poly, "Polynomial Regression (Degree 2)")
 
-    body_mass_a, body_mass_c, body_mass_g = split_body_mass_data(species, body_mass)
+    flipper_length_a, flipper_length_c, flipper_length_g = split_data_by_species(species, flipper_length)
+    body_mass_a, body_mass_c, body_mass_g = split_data_by_species(species, body_mass)
 
-    plot_density_graph(body_mass_a, body_mass_c, body_mass_g)
+    plot_density_graph(flipper_length_a, flipper_length_c, flipper_length_g, "Flipper Length")
+    plot_density_graph(body_mass_a, body_mass_c, body_mass_g, "Body Mass")
 
     save_results("results.csv", flipper_length, body_mass, body_mass_linear, body_mass_poly_pred)
 
