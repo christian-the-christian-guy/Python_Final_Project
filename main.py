@@ -45,6 +45,7 @@ def model_linear_data(X, Y):
     model.fit(X, Y)
 
     r2 = model.score(X, Y)
+    print("Linear slope:", model.coef_[0])
     print("Linear Regression R-squared:", r2)
 
     return model.predict(X)
@@ -64,7 +65,9 @@ def model_poly_data(X, Y) -> tuple:
     r2 = model.score(X_poly, Y)
     print("Polynomial Regression R-squared:", r2)
 
-    return X_smooth, y_smooth
+    y_pred = model.predict(X_poly)
+
+    return X_smooth, y_smooth, y_pred
 
 def plot_data(X, y, X_predict, y_predict, data_label):
     """Generate the required visualizations."""
@@ -73,45 +76,56 @@ def plot_data(X, y, X_predict, y_predict, data_label):
     plt.xlabel('Flipper Length (mm)')
     plt.ylabel('Body Mass (g)')
     plt.title("Penguin Body Mass vs Flipper Length")
-    plt.legend()
-    plt.savefig("Penguin Body Mass vs Flipper Length "+data_label+" Graph")
+    if len(X_predict) > 0 and len(y_predict) > 0:
+        plt.legend()
+    plt.savefig(f"Penguin Body Mass vs Flipper Length {data_label} Graph.png")
     plt.show()
 
 def split_body_mass_data(species, body_mass) -> tuple:
+    """Group body mass data by penguin species."""
     a = []
     c = []
     g = []
+    
     for i in range(len(species)):
         if   species[i] == "Adelie"   : a.append(body_mass[i])
         elif species[i] == "Chinstrap": c.append(body_mass[i])
         elif species[i] == "Gentoo"   : g.append(body_mass[i])
+
     return a,c,g
 
-def plot_density_graph(data1, data2, data3):
-    """Plot the Density graph."""
-    sns.kdeplot(data1)
-    sns.kdeplot(data2)
-    sns.kdeplot(data3)
+def plot_density_graph(species_1, species_2, species_3):
+    """Plot a density graph."""
+    sns.kdeplot(species_1)
+    sns.kdeplot(species_2)
+    sns.kdeplot(species_3)
 
     plt.title("Penguin Body Mass Distribution")
     plt.xlabel("Body Mass (g)")
     plt.ylabel("Density")
     plt.legend(["Adelie", "Chinstrap", "Gentoo"])
-    plt.savefig("Body Mass Density Graph")
+    plt.savefig("Body Mass Density Graph.png")
     plt.show()
 
-def save_results(a,data):
+def save_results(filename : str, flipper_length, body_mass, linear_body_mass, poly_body_mass):
     """Save the results to a CSV file."""
-    with open(f"{a}.csv", "w", newline = "") as file:
+    with open(filename, "w", newline="") as file:
         writer = csv.writer(file)
-        data_array = np.array(data)
-        if data_array.ndim == 1:
-            for value in data_array:
-                writer.writerow([value])
-        elif data_array.ndim == 2:
-            for row in data_array:
-                writer.writerow(list(row))
-    pass
+
+        writer.writerow(["flipper_length_mm","body_mass_g","linear_pred","poly_pred","linear_residual","poly_residual"])
+
+        linear_residual = []
+        poly_residual = []
+
+        for i in range(len(flipper_length)):
+            linear_residual.append(body_mass[i] - linear_body_mass[i])
+            poly_residual.append(body_mass[i] - poly_body_mass[i])
+
+            writer.writerow([flipper_length[i][0],body_mass[i],f"{linear_body_mass[i]:.2f}",
+                             f"{poly_body_mass[i]:.2f}",f"{linear_residual[i]:.2f}",f"{poly_residual[i]:.2f}"])
+
+        print(f"Average linear regression residual: {sum(abs(num) for num in linear_residual)/len(linear_residual):.2f} grams.")
+        print(f"Average polynomial regression residual: {sum(abs(num) for num in poly_residual)/len(poly_residual):.2f} grams.")
 
 def main():
     data = load_data("Data/penguins.csv")
@@ -121,8 +135,9 @@ def main():
     body_mass = np.array(body_mass)
 
     body_mass_linear = model_linear_data(flipper_length, body_mass)
-    flipper_length_poly, body_mass_poly = model_poly_data(flipper_length, body_mass)
+    flipper_length_poly, body_mass_poly, body_mass_poly_pred = model_poly_data(flipper_length, body_mass)
 
+    plot_data(flipper_length, body_mass, [], [], "Scatter Plot")
     plot_data(flipper_length, body_mass, flipper_length, body_mass_linear, "Linear Regression")
     plot_data(flipper_length, body_mass, flipper_length_poly, body_mass_poly, "Polynomial Regression (Degree 2)")
 
@@ -130,11 +145,7 @@ def main():
 
     plot_density_graph(body_mass_a, body_mass_c, body_mass_g)
 
-    save_results("body_mass",body_mass)
-    save_results("body_mass_linear",body_mass_linear)
-    save_results("body_mass_poly",body_mass_poly)
-    save_results("flipper_length",flipper_length)
-    save_results("flipper_length_poly",flipper_length_poly)
+    save_results("results.csv", flipper_length, body_mass, body_mass_linear, body_mass_poly_pred)
 
 
 main()
