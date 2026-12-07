@@ -67,6 +67,7 @@ def plot_data(X, y, X_predict, y_predict, data_label):
     plt.plot(X_predict, y_predict, color='red', label=data_label)
     plt.xlabel('Flipper Length (mm)')
     plt.ylabel('Body Mass (g)')
+    plt.grid()
     plt.title("Penguin Body Mass vs Flipper Length")
     if len(X_predict) > 0 and len(y_predict) > 0:
         plt.legend()
@@ -97,6 +98,7 @@ def plot_density_graph(species_1, species_2, species_3, label):
     plt.title(f"Penguin {label} Distribution")
     plt.xlabel(label)
     plt.ylabel("Density")
+    plt.grid()
     plt.legend(["Adelie", "Chinstrap", "Gentoo"])
     plt.savefig(f"{label} Density Graph.png")
     plt.show()
