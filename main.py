@@ -103,7 +103,7 @@ def plot_density_graph(species_1, species_2, species_3, label):
     plt.savefig(f"{label} Density Graph.png")
     plt.show()
 
-def save_results(filename : str, flipper_length, body_mass, linear_body_mass, poly_body_mass):
+def save_results(filename : str, species, flipper_length, body_mass, linear_body_mass, poly_body_mass):
     """Save the results to a CSV file."""
     with open(filename, "w", newline="") as file:
         writer = csv.writer(file)
@@ -117,7 +117,7 @@ def save_results(filename : str, flipper_length, body_mass, linear_body_mass, po
             linear_residual.append(body_mass[i] - linear_body_mass[i])
             poly_residual.append(body_mass[i] - poly_body_mass[i])
 
-            writer.writerow([flipper_length[i][0],body_mass[i],f"{linear_body_mass[i]:.2f}",
+            writer.writerow([species[i],flipper_length[i][0],body_mass[i],f"{linear_body_mass[i]:.2f}",
                              f"{poly_body_mass[i]:.2f}",f"{linear_residual[i]:.2f}",f"{poly_residual[i]:.2f}"])
 
         print(f"Average linear regression residual: {sum(abs(num) for num in linear_residual)/len(linear_residual):.2f} grams.")
@@ -140,10 +140,18 @@ def main():
     flipper_length_a, flipper_length_c, flipper_length_g = split_data_by_species(species, flipper_length)
     body_mass_a, body_mass_c, body_mass_g = split_data_by_species(species, body_mass)
 
+    print("Average Adelie Flipper Length:", sum(flipper_length_a)/len(flipper_length_a))
+    print("Average Chinstrap Flipper Length:", sum(flipper_length_c)/len(flipper_length_c))
+    print("Average Gentoo Flipper Length:", sum(flipper_length_g)/len(flipper_length_g))
+
+    print("Average Adelie Body Mass:", sum(body_mass_a)/len(body_mass_a))
+    print("Average Chinstrap Body Mass:", sum(body_mass_c)/len(body_mass_c))
+    print("Average Gentoo Body Mass:", sum(body_mass_g)/len(body_mass_g))
+
     plot_density_graph(flipper_length_a, flipper_length_c, flipper_length_g, "Flipper Length")
     plot_density_graph(body_mass_a, body_mass_c, body_mass_g, "Body Mass")
 
-    save_results("results.csv", flipper_length, body_mass, body_mass_linear, body_mass_poly_pred)
+    save_results("results.csv", species, flipper_length, body_mass, body_mass_linear, body_mass_poly_pred)
 
 
 main()
