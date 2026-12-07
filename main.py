@@ -100,8 +100,17 @@ def plot_density_graph(data1, data2, data3):
     plt.savefig("Body Mass Density Graph")
     plt.show()
 
-def save_results(data):
+def save_results(a,data):
     """Save the results to a CSV file."""
+    with open(f"{a}.csv", "w", newline = "") as file:
+        writer = csv.writer(file)
+        data_array = np.array(data)
+        if data_array.ndim == 1:
+            for value in data_array:
+                writer.writerow([value])
+        elif data_array.ndim == 2:
+            for row in data_array:
+                writer.writerow(list(row))
     pass
 
 def main():
@@ -120,5 +129,12 @@ def main():
     body_mass_a, body_mass_c, body_mass_g = split_body_mass_data(species, body_mass)
 
     plot_density_graph(body_mass_a, body_mass_c, body_mass_g)
+
+    save_results("body_mass",body_mass)
+    save_results("body_mass_linear",body_mass_linear)
+    save_results("body_mass_poly",body_mass_poly)
+    save_results("flipper_length",flipper_length)
+    save_results("flipper_length_poly",flipper_length_poly)
+
 
 main()
