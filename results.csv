@@ -1,4 +1,4 @@
-flipper_length_mm,body_mass_g,linear_pred,poly_pred,linear_residual,poly_residual
+species,flipper_length_mm,body_mass_g,linear_pred,poly_pred,linear_residual,poly_residual
 Adelie,181.0,3750.0,3212.26,3374.35,537.74,375.65
 Adelie,186.0,3800.0,3460.68,3514.07,339.32,285.93
 Adelie,195.0,3250.0,3907.85,3834.63,-657.85,-584.63
